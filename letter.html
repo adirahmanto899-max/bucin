@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(180deg, #2a001a, #5a0037, #220014);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* sakura & konfeti */
+.flower, .confetti {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-100px) rotate(0deg);
+    }
+    to {
+        transform: translateY(120vh) rotate(360deg);
+    }
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    width: min(90vw, 700px);
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 0 25px rgba(255, 182, 217, .15);
+}
+
+h1 {
+    font-size: clamp(50px, 8vw, 90px);
+}
+
+h2 {
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.glow {
+    text-shadow: 0 0 10px #ffb6d9, 0 0 20px #ffb6d9, 0 0 40px #ffb6d9;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.counter {
+    font-size: 90px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #ffb6d9;
+    text-shadow: 0 0 20px #ff7fbe;
+}
+
+/* KOTAK GALERI (KEMBALI KE STRUKTUR AWAL DENGAN PERBAIKAN ANIMASI) */
+.gallery-wrapper-box {
+    width: min(320px, 80vw);
+    height: 420px;
+    margin: auto;
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, .2);
+    overflow: hidden;
+}
+
+.gallery {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none; /* Dikontrol penuh oleh kelas .show dan .hide */
+}
+
+.gallery.hide {
+    animation: fadeOut 0.6s ease forwards;
+}
+
+.gallery.show {
+    display: block;
+    animation: fadeInScale 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.05); }
+}
+
+.btn {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    background: white;
+    color:#5a0037;
+    margin-top: 15px;
+    transition: transform 0.2s, background 0.3s;
+}
+.btn:active {
+    transform: scale(0.95);
+}
+.btn-surprise {
+    background: linear-gradient(45deg, #ff65a3, #ff9cc9);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 101, 163, 0.5);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 101, 163, 0.8); }
+    100% { transform: scale(1); }
+}
+
+/* SURAT & AMPLOP */
+.mail-box {
+    position: relative;
+    width: 260px;
+    height: 320px;
+    margin: auto;
+}
+
+.letter {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(120px);
+    width: 240px;
+    height: 280px;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    overflow-y: auto;
+    opacity: 0;
+    transition: .6s ease;
+    z-index: 5;
+    text-align: left;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-60px);
+    z-index: 15;
+}
+
+.letter::-webkit-scrollbar {
+    width: 8px;
+}
+.letter::-webkit-scrollbar-thumb {
+    background: #ff9cc9;
+    border-radius: 20px;
+}
+
+.envelope {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 150px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.envelope-body {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    height: 150px;
+    background: #ff9cc9;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    z-index: 9;
+}
+
+.envelope-flap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 150px;
+    background: #ff7fbe;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: .6s ease;
+    z-index: 11;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 8;
+}
+
+/* SECTION KEJUTAN */
+#surprise-section {
+    display: none;
+    background: linear-gradient(180deg, #220014, #0f0009);
+    transition: opacity 1s ease;
+    opacity: 0;
+}
+
+/* KOTAK KADO & FOTO POP-UP */
+.gift-wrapper {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    margin: 20px auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.gift-box {
+    position: relative;
+    width: 140px;
+    height: 130px;
+    background: #ff4d6d;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 25px; height: 100%;
+    background: #ffe600;
+}
+
+.gift-lid {
+    position: absolute;
+    bottom: 125px; left: 50%;
+    transform: translateX(-50%);
+    width: 152px; height: 30px;
+    background: #ff758f;
+    border-radius: 5px;
+    z-index: 12;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 25px; height: 100%;
+    background: #ffe600;
+}
+
+.gift-lid::after {
+    content: "💝";
+    position: absolute;
+    top: -22px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 26px;
+}
+
+.gift-photo {
+    position: absolute;
+    bottom: 15px;
+    width: 110px;
+    height: 140px;
+    object-fit: cover;
+    border: 4px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    z-index: 14;
+    transform: scale(0.3);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.5), opacity 0.6s ease;
+}
+
+.gift-wrapper.open .gift-lid {
+    transform: translateX(-50%) translateY(-90px) rotate(-20deg);
+}
+
+.gift-wrapper.open .gift-photo {
+    opacity: 1;
+    transform: scale(1.6) translateY(-100px) rotate(5deg);
+    z-index: 20;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+    <h1 class="glow">A Little Love Letter</h1>
+    <h2>For My Favorite Person ❤️</h2>
+    <p>Scroll perlahan ke bawah ✨</p>
+</section>
+
+<section>
+    <div class="card">
+        <h2>A Little Note For You 💌</h2>
+        <p>
+            Hai sayang,
+Aku cuma mau bilang terima kasih karena sudah hadir di hidupku. Mungkin aku tidak selalu pandai mengungkapkan perasaanku, tapi aku benar-benar bersyukur bisa mengenalmu. Kehadiranmu membuat hari-hariku terasa lebih berwarna, dan senyummu sering kali menjadi alasan kenapa hariku terasa lebih baik.
+        </p>
+    </div>
+</section>
+
+<section id="countdown-section">
+    <div class="card">
+        <h2>Siap-siap Lihat Kejutan... 🤔</h2>
+        <div class="counter" id="counter">3</div>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>📸 Our Memories</h2>
+        <div class="gallery-wrapper-box">
+            <img id="galleryImg" class="gallery" src="1.jpg" alt="Foto Kenangan">
+            <video id="galleryVid" class="gallery" muted playsinline></video>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>💌 A Letter From My Heart</h2>
+        <div class="mail-box">
+            <div class="letter" id="letter">
+                <h3>Untuk Kamu yang selalu punya tempat spesial dihatiku ❤️</h3>
+                <br>
+                <p>Aku sering berpikir, dari begitu banyak orang di dunia ini, betapa beruntungnya aku bisa dipertemukan denganmu. Mungkin terdengar sederhana, tapi kehadiranmu membawa banyak perubahan baik dalam hidupku. Kamu mengajarkanku arti perhatian, kesabaran, dan bagaimana seseorang bisa membuat hari yang biasa menjadi terasa istimewa.</p>
+                <br>
+                <p>Terima kasih karena sudah menjadi tempat bercerita, tempat berbagi tawa, dan seseorang yang selalu berhasil membuatku merasa lebih tenang. Terima kasih untuk semua waktu, perhatian, dan hal-hal kecil yang mungkin tidak kamu sadari, tetapi sangat berarti bagiku.</p>
+                <br>
+                <p>Aku tahu tidak ada hubungan yang sempurna, dan tidak ada manusia yang sempurna. Namun, aku selalu bersyukur karena kita bisa saling mengenal dan berjalan sejauh ini bersama. Setiap kenangan yang kita buat adalah sesuatu yang akan selalu aku simpan dengan baik.</p>
+                <br>
+                <p>Jika suatu hari nanti aku lupa mengatakannya, biarkan surat ini menjadi pengingat bahwa aku sangat menghargai kehadiranmu. Kamu adalah salah satu hal terbaik yang pernah hadir dalam hidupku, dan aku akan selalu bersyukur untuk itu.</p>
+                <br>
+                <p>Terima kasih karena sudah menjadi dirimu sendiri.❤️</p>
+                <br>
+                <button class="btn" onclick="toggleLetter()">Tutup Surat</button>
+            </div>
+
+            <div class="envelope" id="envelope" onclick="toggleLetter()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">💌</div>
+            </div>
+        </div>
+        <p style="margin-top:20px; font-size: 14px; color: #ffb6d9;">Klik amplop untuk membuka surat</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>🌟 Wish For You</h2>
+        <p>
+            Semoga semua impianmu menjadi kenyataan.<br>
+            Semoga kesehatan, kebahagiaan, dan keberuntungan selalu menyertaimu.<br>
+            Dan semoga tahun ini menjadi salah satu tahun terbaik dalam hidupmu ❤️
+        </p>
+    </div>
+</section>
+
+<section id="trigger-section">
+    <h1 class="glow">🎉 SATU HAL LAGI... 🎉</h1>
+    <p>Aku punya satu kejutan terakhir khusus buat kamu hari ini.</p>
+    <br>
+    <button class="btn btn-surprise" onclick="bukaKejutan()">Klik Aku ❤️</button>
+</section>
+
+<section id="surprise-section">
+    <div class="card" style="border: 2px dashed #ff9cc9;">
+        <h1 class="glow" style="font-size: clamp(35px, 6vw, 60px);">✨ SURPRISE!! ✨</h1>
+        
+        <div class="gift-wrapper" id="giftWrapper" onclick="bukaKado()">
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+            <img class="gift-photo" src="kado.jpg" alt="Foto Kejutan">
+        </div>
+        <p style="font-size: 13px; color: #ffb6d9; margin-bottom: 15px;">(Coba klik kadonya untuk membuka hadiahmu! 🎁)</p>
+
+        <h2 class="glow" style="font-size: 26px;">I Love You so Much Sofyy 🎉</h2>
+        <p>
+            Semoga hari-harimu ke depan selalu dipenuhi tawa, dikelilingi orang baik, dan dilancarkan segala urusanmu. 
+  
+            <br><br>
+            Let's make this year amazing together! ❤️
+        </p>
+    </div>
+</section>
+
+<script>
+/* 1. MUSIK OTOMATIS BERMAIN SAAT USER SCROLL */
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+window.addEventListener('scroll', () => {
+    if (!musicStarted && music) {
+        music.play().catch(err => console.log("Menunggu interaksi musik."));
+        musicStarted = true;
+    }
+});
+
+/* 2. SAKURA JATUH AUTOMATIC */
+for(let i=0; i<40; i++){
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random()*100+"vw";
+    flower.style.fontSize = (15+Math.random()*20)+"px";
+    flower.style.opacity = Math.random();
+    flower.style.animationDuration = (5+Math.random()*7)+"s";
+    document.body.appendChild(flower);
+}
+
+/* 3. LOGIKA PLAYLIST MIX FOTO DAN VIDEO (SIMPLE & BEBAS BUG) */
+const countdownSection = document.getElementById('countdown-section');
+const counter = document.getElementById("counter");
+const galleryImg = document.getElementById("galleryImg");
+const galleryVid = document.getElementById("galleryVid");
+let countdownStarted = false;
+
+// TULIS DAFTAR FILENYA DI SINI (.jpg/.png untuk foto, dan .mp4 untuk video)
+const playlist = [
+    "1.jpg", 
+    "4.jpg", 
+    "2.jpg", 
+    "3.jpg", 
+    "1.mp4",
+"5.jpg",
+"2.mp4",
+"6.jpg",
+"7.jpg",
+"8.jpg"
+];
+let current = 0;
+let slideshowTimer;
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !countdownStarted) {
+            countdownStarted = true;
+            startCountdown();
+        }
+    });
+}, { threshold: 0.6 });
+
+observer.observe(countdownSection);
+
+function startCountdown() {
+    let count = 3;
+    counter.innerText = count;
+
+    const timer = setInterval(() => {
+        count--;
+        if(count > 0){
+            counter.innerText = count;
+        } else {
+            counter.innerText = "🎉";
+            clearInterval(timer);
+            
+            setTimeout(() => {
+                jalankanSlideshow();
+            }, 500);
+        }
+    }, 1000);
+}
+
+function jalankanSlideshow() {
+    clearTimeout(slideshowTimer);
+    
+    const fileSekarang = playlist[current];
+    const isVideo = fileSekarang.toLowerCase().endsWith(".mp4");
+
+    // Sembunyikan semua media terlebih dahulu dengan efek memudar keluar
+    galleryImg.classList.replace('show', 'hide');
+    galleryVid.classList.replace('show', 'hide');
+    galleryVid.pause();
+
+    // Beri jeda sekejap (300ms) agar transisi hilangnya halus, lalu ganti sumber filenya
+    setTimeout(() => {
+        if (isVideo) {
+            galleryVid.src = fileSekarang;
+            galleryVid.style.display = "block";
+            galleryImg.style.display = "none";
+            
+            // Pasang animasi muncul masuk
+            galleryVid.classList.remove('hide');
+            galleryVid.classList.add('show');
+            
+            // Putar video
+            galleryVid.play().then(() => {
+                // Pengunci Bug: Begitu video tamat, otomatis langsung memicu slide berikutnya
+                galleryVid.onended = () => {
+                    pindahKeMediaBerikutnya();
+                };
+            }).catch(err => {
+                // Jaga-jaga jika autoplay diblokir total oleh sistem operasi HP, skip dalam 4.5 detik
+                slideshowTimer = setTimeout(pindahKeMediaBerikutnya, 4500);
+            });
+        } else {
+            // Jika media saat ini adalah foto biasa
+            galleryImg.src = fileSekarang;
+            galleryImg.style.display = "block";
+            galleryVid.style.display = "none";
+            
+            galleryImg.classList.remove('hide');
+            galleryImg.classList.add('show');
+
+            // Foto otomatis berganti setiap 3.5 detik
+            slideshowTimer = setTimeout(pindahKeMediaBerikutnya, 3500);
+        }
+    }, 300);
+}
+
+function pindahKeMediaBerikutnya() {
+    current++;
+    if (current >= playlist.length) {
+        current = 0; // Balik lagi ke file pertama jika sudah di akhir daftar
+    }
+    jalankanSlideshow();
+}
+
+/* 4. LOGIKA BUKA / TUTUP SURAT */
+function toggleLetter(){
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+    if(letter && envelope) {
+        letter.classList.toggle("show");
+        envelope.classList.toggle("open");
+    }
+}
+
+/* 5. FUNGSIONAL: HALAMAN KEJUTAN & HUJAN KONFETI MERIAH */
+function bukaKejutan() {
+    const surpriseSec = document.getElementById("surprise-section");
+    surpriseSec.style.display = "flex";
+    setTimeout(() => {
+        surpriseSec.style.opacity = "1";
+        surpriseSec.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+
+    const colors = ["#ff4d6d", "#ff758f", "#ffccd5", "#fff0f3", "#ffb3c6", "#ffb6d9", "#ffe600", "#00f0ff"];
+    for (let i = 0; i < 70; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.width = (Math.random() * 8 + 6) + "px";
+        confetti.style.height = (Math.random() * 14 + 6) + "px";
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.opacity = Math.random();
+        confetti.style.animationDuration = (2 + Math.random() * 4) + "s";
+        document.body.appendChild(confetti);
+    }
+}
+
+/* 6. BUKA KADO INTERAKTIF */
+function bukaKado() {
+    const giftWrapper = document.getElementById("giftWrapper");
+    if(!giftWrapper.classList.contains("open")) {
+        giftWrapper.classList.add("open");
+        setTimeout(() => {
+            alert("🎁 Tadaaa! Hadiah kecil khusus untuk kamu, maaf ya bukan hadiah fisik hehehe ❤️");
+        }, 600);
+    }
+}
+</script>
+
+</body>
+</html>
+
